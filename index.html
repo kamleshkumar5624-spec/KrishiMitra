@@ -8,396 +8,143 @@
 <title>KRISHIMITRA | Smart Agriculture</title>
 
 <style>
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
-}
-
-body {
-  min-height:100vh;
-  color:#19452b;
-  background:
-    radial-gradient(circle at 10% 10%,#d8f3dc,transparent 40%),
-    radial-gradient(circle at 90% 80%,#c8eecf,transparent 45%),
-    #eff8ef;
-}
-
-.app {
-  width:100%;
-  max-width:480px;
-  min-height:100vh;
-  margin:auto;
-  padding:22px;
-}
-
-.header {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin:8px 0 30px;
-}
-
-.logo {
-  width:49px;
-  height:49px;
-  display:grid;
-  place-items:center;
-  border-radius:16px;
-  background:linear-gradient(135deg,#188b4b,#35b86a);
-  color:white;
-  font-size:27px;
-  box-shadow:0 7px 18px #188b4b35;
-}
-
-.brand {
-  font-size:23px;
-  font-weight:800;
-  color:#176b39;
-}
-
-.tagline {
-  font-size:11px;
-  color:#66816b;
-  margin-top:4px;
-}
-
-.screen {display:none;}
-
-.screen.active {
-  display:block;
-  animation:appear .3s ease;
-}
-
-@keyframes appear {
-  from {opacity:0;transform:translateY(8px);}
-  to {opacity:1;transform:translateY(0);}
-}
-
-.hero {
-  min-height:225px;
-  border-radius:27px;
-  background:linear-gradient(145deg,#d6f3d9,#a4dfae);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:25px;
-  margin-bottom:28px;
-  box-shadow:0 12px 30px #287c3b12;
-}
-
-.hero-icon {font-size:76px;margin-bottom:13px;}
-
-.hero h1 {
-  font-size:27px;
-  margin-bottom:9px;
-  color:#155b31;
-}
-
-.hero p {
-  font-size:14px;
-  line-height:1.6;
-  color:#3d7048;
-}
-
-.welcome-title {font-size:24px;margin-bottom:9px;}
-
-.description {
-  font-size:14px;
-  line-height:1.6;
-  color:#718474;
-  margin-bottom:24px;
-}
-
-.role-btn {
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:18px;
-  margin-bottom:15px;
-  border:1px solid white;
-  border-radius:19px;
-  background:rgba(255,255,255,.78);
-  box-shadow:0 7px 22px #245b3010;
-  color:#214b2d;
-  text-align:left;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.role-btn:active,.submit-btn:active,.feature-card:active {
-  transform:scale(.98);
-}
-
-.role-icon {
-  width:52px;
-  height:52px;
-  display:grid;
-  place-items:center;
-  border-radius:16px;
-  background:#e3f5e5;
-  font-size:27px;
-}
-
-.role-text {flex:1;}
-
-.role-text strong {
-  display:block;
-  font-size:17px;
-  margin-bottom:5px;
-}
-
-.role-text small {color:#829184;font-size:12px;}
-
-.arrow {color:#168447;font-size:25px;}
-
-.footer {
-  text-align:center;
-  color:#91a092;
-  font-size:12px;
-  margin-top:35px;
-  padding-bottom:20px;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;color:#19452b;background:radial-gradient(circle at 10% 10%,#d8f3dc,transparent 40%),radial-gradient(circle at 90% 80%,#c8eecf,transparent 45%),#eff8ef}
+.app{width:100%;max-width:480px;min-height:100vh;margin:auto;padding:22px}
+.header{display:flex;align-items:center;gap:12px;margin:8px 0 30px}
+.logo{width:49px;height:49px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#188b4b,#35b86a);color:white;font-size:27px;box-shadow:0 7px 18px #188b4b35}
+.brand{font-size:23px;font-weight:800;color:#176b39}
+.tagline{font-size:11px;color:#66816b;margin-top:4px}
+.screen{display:none}
+.screen.active{display:block;animation:appear .3s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:225px;border-radius:27px;background:linear-gradient(145deg,#d6f3d9,#a4dfae);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;margin-bottom:28px;box-shadow:0 12px 30px #287c3b12}
+.hero-icon{font-size:76px;margin-bottom:13px}
+.hero h1{font-size:27px;margin-bottom:9px;color:#155b31}
+.hero p{font-size:14px;line-height:1.6;color:#3d7048}
+.welcome-title{font-size:24px;margin-bottom:9px}
+.description{font-size:14px;line-height:1.6;color:#718474;margin-bottom:24px}
+.role-btn{width:100%;display:flex;align-items:center;gap:14px;padding:18px;margin-bottom:15px;border:1px solid white;border-radius:19px;background:rgba(255,255,255,.78);box-shadow:0 7px 22px #245b3010;color:#214b2d;text-align:left;cursor:pointer;transition:.2s}
+.role-btn:active,.submit-btn:active,.feature-card:active{transform:scale(.98)}
+.role-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#e3f5e5;font-size:27px}
+.role-text{flex:1}
+.role-text strong{display:block;font-size:17px;margin-bottom:5px}
+.role-text small{color:#829184;font-size:12px}
+.arrow{color:#168447;font-size:25px}
+.footer{text-align:center;color:#91a092;font-size:12px;margin-top:35px;padding-bottom:20px}
 
 /* REGISTRATION */
+#farmer,#business{min-height:75vh;padding:13px 0 25px;border-radius:25px;background:radial-gradient(circle at 5% 10%,#c8efce,transparent 42%),radial-gradient(circle at 95% 85%,#c5ead0,transparent 45%)}
+.back-btn{border:none;background:rgba(255,255,255,.65);color:#247343;font-size:15px;padding:11px 15px;border-radius:12px;margin-bottom:19px;cursor:pointer}
+.form-card{padding:24px 19px;border-radius:26px;background:rgba(255,255,255,.48);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 38px rgba(30,100,55,.11),inset 0 1px 2px rgba(255,255,255,.9)}
+.form-icon{width:65px;height:65px;display:grid;place-items:center;font-size:38px;border-radius:20px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.8);margin-bottom:15px}
+.form-card h2{font-size:23px;margin-bottom:8px}
+.form-subtitle{font-size:13px;line-height:1.6;color:#708574;margin-bottom:24px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:13px;font-weight:bold;color:#345b3c;margin-bottom:8px}
+.field input,.field select{width:100%;padding:15px 13px;border:1px solid rgba(255,255,255,.95);border-radius:13px;background:rgba(255,255,255,.65);color:#23472d;font-size:14px;outline:none}
+.field input:focus,.field select:focus{background:rgba(255,255,255,.9);border-color:#58a975;box-shadow:0 0 0 3px #29965016}
+.submit-btn{width:100%;padding:16px;border:none;border-radius:14px;color:white;font-size:16px;font-weight:bold;background:linear-gradient(135deg,#168447,#2eaa61);box-shadow:0 7px 18px #16844730;cursor:pointer;margin-top:7px}
+.note{font-size:11px;color:#7e9180;text-align:center;line-height:1.5;margin-top:17px}
+.success{display:none;padding:15px;border-radius:13px;margin-top:16px;color:#176b39;background:rgba(221,247,226,.85);border:1px solid #b9e5c0;font-size:13px;line-height:1.6}
 
-#farmer,#business {
-  min-height:75vh;
-  padding:13px 0 25px;
-  border-radius:25px;
-  background:
-    radial-gradient(circle at 5% 10%,#c8efce,transparent 42%),
-    radial-gradient(circle at 95% 85%,#c5ead0,transparent 45%);
+/* DASHBOARD */
+.dashboard-top{padding:21px;border-radius:24px;color:white;background:linear-gradient(135deg,#126b39,#35ad64);box-shadow:0 12px 28px #16844725;margin-bottom:22px}
+.dashboard-top small{opacity:.85;font-size:12px}
+.dashboard-top h2{font-size:24px;margin:9px 0}
+.dashboard-top p{font-size:13px;line-height:1.5;opacity:.9}
+.section-heading{font-size:19px;margin:22px 0 13px;color:#195b32}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature-card{min-height:128px;padding:17px 13px;border:1px solid rgba(255,255,255,.9);border-radius:19px;background:rgba(255,255,255,.76);box-shadow:0 7px 22px #245b3010;text-align:left;color:#245535;cursor:pointer;transition:.2s}
+.feature-icon{font-size:30px;display:block;margin-bottom:12px}
+.feature-card strong{display:block;font-size:14px;margin-bottom:5px}
+.feature-card small{color:#809184;font-size:11px;line-height:1.4}
+.dashboard-info{padding:17px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid white;margin-top:20px;font-size:13px;line-height:1.7;color:#617a66}
+
+/* NEW CHAT WITH AGENT GLASS CARD */
+.agent-card{
+ position:relative;overflow:hidden;
+ padding:23px 21px;
+ margin:17px 0 27px;
+ border-radius:25px;
+ border:1px solid rgba(255,255,255,.95);
+ background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(210,241,218,.56));
+ backdrop-filter:blur(25px);
+ -webkit-backdrop-filter:blur(25px);
+ box-shadow:0 15px 38px rgba(27,105,54,.13),inset 0 1px 2px white;
 }
-
-.back-btn {
-  border:none;
-  background:rgba(255,255,255,.65);
-  color:#247343;
-  font-size:15px;
-  padding:11px 15px;
-  border-radius:12px;
-  margin-bottom:19px;
-  cursor:pointer;
+.agent-card:before{
+ content:"";position:absolute;width:180px;height:180px;
+ right:-75px;top:-100px;border-radius:50%;
+ background:rgba(255,255,255,.8);filter:blur(20px)
 }
-
-.form-card {
-  padding:24px 19px;
-  border-radius:26px;
-  background:rgba(255,255,255,.48);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 14px 38px rgba(30,100,55,.11),
-  inset 0 1px 2px rgba(255,255,255,.9);
+.agent-card-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.agent-card-title{font-size:23px;font-weight:800;letter-spacing:-.6px;color:#176b39}
+.agent-symbol{
+ width:49px;height:49px;border-radius:17px;
+ display:grid;place-items:center;font-size:25px;color:#23814a;
+ background:linear-gradient(145deg,#fff,#d8f3df);
+ box-shadow:0 6px 18px #176b3920,inset 0 1px 2px white
 }
-
-.form-icon {
-  width:65px;
-  height:65px;
-  display:grid;
-  place-items:center;
-  font-size:38px;
-  border-radius:20px;
-  background:rgba(255,255,255,.48);
-  border:1px solid rgba(255,255,255,.8);
-  margin-bottom:15px;
-}
-
-.form-card h2 {font-size:23px;margin-bottom:8px;}
-
-.form-subtitle {
-  font-size:13px;
-  line-height:1.6;
-  color:#708574;
-  margin-bottom:24px;
-}
-
-.field {margin-bottom:17px;}
-
-.field label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  color:#345b3c;
-  margin-bottom:8px;
-}
-
-.field input,.field select {
-  width:100%;
-  padding:15px 13px;
-  border:1px solid rgba(255,255,255,.95);
-  border-radius:13px;
-  background:rgba(255,255,255,.65);
-  color:#23472d;
-  font-size:14px;
-  outline:none;
-}
-
-.field input:focus,.field select:focus {
-  background:rgba(255,255,255,.9);
-  border-color:#58a975;
-  box-shadow:0 0 0 3px #29965016;
-}
-
-.submit-btn {
-  width:100%;
-  padding:16px;
-  border:none;
-  border-radius:14px;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  background:linear-gradient(135deg,#168447,#2eaa61);
-  box-shadow:0 7px 18px #16844730;
-  cursor:pointer;
-  margin-top:7px;
-}
-
-.note {
-  font-size:11px;
-  color:#7e9180;
-  text-align:center;
-  line-height:1.5;
-  margin-top:17px;
-}
-
-.success {
-  display:none;
-  padding:15px;
-  border-radius:13px;
-  margin-top:16px;
-  color:#176b39;
-  background:rgba(221,247,226,.85);
-  border:1px solid #b9e5c0;
-  font-size:13px;
-  line-height:1.6;
-}
-
-/* FARMER DASHBOARD */
-
-.dashboard-top {
-  padding:21px;
-  border-radius:24px;
-  color:white;
-  background:linear-gradient(135deg,#126b39,#35ad64);
-  box-shadow:0 12px 28px #16844725;
-  margin-bottom:22px;
-}
-
-.dashboard-top small {
-  opacity:.85;
-  font-size:12px;
-}
-
-.dashboard-top h2 {
-  font-size:24px;
-  margin:9px 0;
-}
-
-.dashboard-top p {
-  font-size:13px;
-  line-height:1.5;
-  opacity:.9;
-}
-
-.section-heading {
-  font-size:19px;
-  margin:22px 0 13px;
-  color:#195b32;
-}
-
-.dashboard-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.feature-card {
-  min-height:128px;
-  padding:17px 13px;
-  border:1px solid rgba(255,255,255,.9);
-  border-radius:19px;
-  background:rgba(255,255,255,.76);
-  box-shadow:0 7px 22px #245b3010;
-  text-align:left;
-  color:#245535;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.feature-icon {
-  font-size:30px;
-  display:block;
-  margin-bottom:12px;
-}
-
-.feature-card strong {
-  display:block;
-  font-size:14px;
-  margin-bottom:5px;
-}
-
-.feature-card small {
-  color:#809184;
-  font-size:11px;
-  line-height:1.4;
-}
-
-.dashboard-info {
-  padding:17px;
-  border-radius:18px;
-  background:rgba(255,255,255,.7);
-  border:1px solid white;
-  margin-top:20px;
-  font-size:13px;
-  line-height:1.7;
-  color:#617a66;
+.agent-card-bottom{display:flex;justify-content:flex-end;margin-top:23px;position:relative}
+.open-chat-btn{
+ border:1px solid rgba(255,255,255,.8);
+ border-radius:13px;padding:12px 18px;
+ color:white;font-size:14px;font-weight:bold;
+ background:linear-gradient(135deg,#168447,#36a861);
+ box-shadow:0 7px 18px #16844730;cursor:pointer
 }
 
 /* FEATURE PAGE */
+.feature-page{padding:23px 19px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid white;box-shadow:0 10px 28px #245b3010}
+.feature-page-icon{font-size:55px;margin-bottom:15px}
+.feature-page h2{font-size:23px;margin-bottom:10px}
+.feature-page p{font-size:14px;line-height:1.7;color:#718474}
+.coming-soon{margin-top:22px;padding:15px;background:#e5f6e8;border-radius:14px;color:#287444;font-size:13px;line-height:1.6}
 
-.feature-page {
-  padding:23px 19px;
-  border-radius:24px;
-  background:rgba(255,255,255,.72);
-  border:1px solid white;
-  box-shadow:0 10px 28px #245b3010;
+/* CHAT SCREEN */
+.chat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.chat-heading{font-size:21px;font-weight:800;color:#176b39}
+.chat-back{border:none;background:transparent;color:#247343;padding:9px 0;font-weight:bold;cursor:pointer}
+.live-btn{
+ border:1px solid #f0caca;border-radius:13px;
+ padding:10px 15px;background:rgba(255,245,245,.9);
+ color:#c42c2c;font-weight:800;font-size:13px;cursor:pointer;
+ box-shadow:0 5px 14px #a33a3a12
 }
-
-.feature-page-icon {
-  font-size:55px;
-  margin-bottom:15px;
+.chat-shell{
+ height:calc(100vh - 205px);min-height:390px;
+ display:flex;flex-direction:column;
+ border:1px solid white;border-radius:24px;
+ background:rgba(255,255,255,.62);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ box-shadow:0 12px 32px #245b3010;overflow:hidden
 }
+.chat-messages{flex:1;overflow-y:auto;padding:16px 12px}
+.chat-message{max-width:88%;padding:12px 14px;border-radius:17px;margin:9px 0;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.agent-message{background:#fff;border:1px solid #e6f2e8;color:#31563b;border-bottom-left-radius:5px}
+.user-message{background:linear-gradient(135deg,#168447,#35a860);color:white;margin-left:auto;border-bottom-right-radius:5px}
+.photo-preview{max-width:100%;max-height:160px;display:none;border-radius:13px;margin:10px 0;object-fit:contain}
+.chat-compose{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid #dcecdf;background:#ffffff8c}
+.chat-compose input[type=text]{flex:1;min-width:0;border:1px solid #d4e6d7;background:#fff;border-radius:14px;padding:13px;font-size:14px;outline:none;color:#19452b}
+.tool-btn{width:43px;height:43px;flex-shrink:0;border:1px solid #d8e9dc;border-radius:13px;background:#fff;color:#247343;font-size:21px;display:grid;place-items:center;cursor:pointer}
+.send-btn{background:linear-gradient(135deg,#168447,#35a860);color:white;border:0}
+.chat-note{font-size:11px;color:#819283;text-align:center;line-height:1.5;margin:12px 3px}
 
-.feature-page h2 {
-  font-size:23px;
-  margin-bottom:10px;
-}
+/* LIVE CAMERA SCREEN */
+.live-box{padding:17px;border:1px solid white;border-radius:24px;background:rgba(255,255,255,.7);box-shadow:0 12px 32px #245b3010}
+.live-video{width:100%;min-height:230px;max-height:390px;object-fit:cover;background:#183b29;border-radius:17px;display:block}
+.camera-status{font-size:12px;color:#718474;line-height:1.6;margin:13px 0}
+.camera-btn{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,#168447,#35a860);color:white;font-weight:bold;cursor:pointer;margin-top:8px}
+.camera-stop{background:#fff;color:#b83a3a;border:1px solid #efcccc}
+.live-disclaimer{font-size:11px;color:#819283;line-height:1.6;margin-top:13px}
 
-.feature-page p {
-  font-size:14px;
-  line-height:1.7;
-  color:#718474;
-}
-
-.coming-soon {
-  margin-top:22px;
-  padding:15px;
-  background:#e5f6e8;
-  border-radius:14px;
-  color:#287444;
-  font-size:13px;
-  line-height:1.6;
-}
-
-@media(max-width:360px) {
-  .app {padding:16px;}
-  .feature-card {padding:13px 10px;}
+@media(max-width:360px){
+ .app{padding:16px}
+ .feature-card{padding:13px 10px}
+ .agent-card-title{font-size:21px}
+ .chat-compose{gap:5px;padding:8px}
+ .tool-btn{width:39px;height:39px}
 }
 </style>
 </head>
@@ -405,361 +152,403 @@ body {
 <body>
 <div class="app">
 
-  <div class="header">
-    <div class="logo">🌾</div>
-    <div>
-      <div class="brand">KRISHIMITRA</div>
-      <div class="tagline">आपका स्मार्ट कृषि साथी</div>
-    </div>
+<div class="header">
+ <div class="logo">🌾</div>
+ <div>
+  <div class="brand">KRISHIMITRA</div>
+  <div class="tagline">आपका स्मार्ट कृषि साथी</div>
+ </div>
+</div>
+
+<!-- WELCOME SCREEN -->
+<section id="home" class="screen active">
+ <div class="hero">
+  <div class="hero-icon">🌱</div>
+  <h1>खेती बनेगी स्मार्ट</h1>
+  <p>आधुनिक तकनीक और AI के साथ<br>किसानों की नई शुरुआत</p>
+ </div>
+ <h2 class="welcome-title">Welcome to कृषि मित्र</h2>
+ <p class="description">आगे बढ़ने के लिए अपना अकाउंट चुनें। KRISHIMITRA आपके साथ हर कदम पर।</p>
+
+ <button class="role-btn" onclick="openScreen('farmer')">
+  <div class="role-icon">👨‍🌾</div>
+  <div class="role-text"><strong>Continue as Farmer</strong><small>किसान के रूप में आगे बढ़ें</small></div>
+  <span class="arrow">→</span>
+ </button>
+
+ <button class="role-btn" onclick="openScreen('business')">
+  <div class="role-icon">🏪</div>
+  <div class="role-text"><strong>Continue as Business</strong><small>कृषि व्यवसाय के रूप में आगे बढ़ें</small></div>
+  <span class="arrow">→</span>
+ </button>
+
+ <div class="footer">KRISHIMITRA © 2026 · Made for Farmers 🌿</div>
+</section>
+
+<!-- FARMER REGISTRATION -->
+<section id="farmer" class="screen">
+ <button class="back-btn" onclick="goHome()">← Back to Home</button>
+ <div class="form-card">
+  <div class="form-icon">👨‍🌾</div>
+  <h2>Farmer Registration</h2>
+  <p class="form-subtitle">किसान मित्र में आपका स्वागत है। अपनी जानकारी भरकर आगे बढ़ें।</p>
+
+  <form id="farmerForm" onsubmit="register(event,'farmer')">
+   <div class="field">
+    <label>किसान का पूरा नाम</label>
+    <input id="farmerName" type="text" placeholder="अपना नाम लिखें" required>
+   </div>
+   <div class="field">
+    <label>मोबाइल नंबर</label>
+    <input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
+   </div>
+   <div class="field">
+    <label>गाँव / शहर</label>
+    <input type="text" placeholder="गाँव या शहर का नाम" required>
+   </div>
+   <div class="field">
+    <label>जिला</label>
+    <input type="text" placeholder="अपने जिले का नाम" required>
+   </div>
+   <div class="field">
+    <label>राज्य</label>
+    <select required>
+     <option value="">राज्य चुनें</option>
+     <option>उत्तर प्रदेश</option><option>बिहार</option>
+     <option>मध्य प्रदेश</option><option>राजस्थान</option>
+     <option>हरियाणा</option><option>पंजाब</option>
+     <option>महाराष्ट्र</option><option>अन्य</option>
+    </select>
+   </div>
+   <button class="submit-btn" type="submit">Continue →</button>
+  </form>
+  <p class="note">यह अभी डेमो रजिस्ट्रेशन है। वास्तविक अकाउंट सेव करने की सुविधा बाद में जुड़ेगी।</p>
+ </div>
+</section>
+
+<!-- BUSINESS REGISTRATION -->
+<section id="business" class="screen">
+ <button class="back-btn" onclick="goHome()">← Back to Home</button>
+ <div class="form-card">
+  <div class="form-icon">🏪</div>
+  <h2>Business Registration</h2>
+  <p class="form-subtitle">अपने कृषि व्यवसाय को KRISHIMITRA से जोड़ें।</p>
+
+  <form onsubmit="register(event,'business')">
+   <div class="field"><label>व्यवसाय का नाम</label><input type="text" placeholder="दुकान या कंपनी का नाम" required></div>
+   <div class="field"><label>मालिक का नाम</label><input type="text" placeholder="मालिक का पूरा नाम" required></div>
+   <div class="field"><label>मोबाइल नंबर</label><input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required></div>
+   <div class="field">
+    <label>व्यवसाय का प्रकार</label>
+    <select required>
+     <option value="">व्यवसाय चुनें</option>
+     <option>बीज की दुकान</option><option>खाद एवं कृषि उत्पाद</option>
+     <option>कृषि मशीनरी</option><option>मशीन किराया सेवा</option>
+     <option>कृषि सेवा प्रदाता</option><option>अन्य</option>
+    </select>
+   </div>
+   <div class="field"><label>गाँव / शहर और जिला</label><input type="text" placeholder="अपने व्यवसाय का स्थान" required></div>
+   <button class="submit-btn" type="submit">Continue →</button>
+   <div id="businessSuccess" class="success"></div>
+  </form>
+  <p class="note">यह अभी डेमो रजिस्ट्रेशन है। वास्तविक अकाउंट सेव करने की सुविधा बाद में जुड़ेगी।</p>
+ </div>
+</section>
+
+<!-- FARMER DASHBOARD -->
+<section id="dashboard" class="screen">
+ <div class="dashboard-top">
+  <small>KRISHIMITRA FARMER DASHBOARD</small>
+  <h2>नमस्ते, <span id="dashboardName">किसान</span> 👋</h2>
+  <p>आपका स्मार्ट कृषि साथी अब आपके साथ है।<br>आज खेती के लिए क्या जानना चाहते हैं?</p>
+ </div>
+
+ <!-- NEW CHAT CARD -->
+ <div class="agent-card">
+  <div class="agent-card-top">
+   <div class="agent-card-title">Chat with Agent</div>
+   <div class="agent-symbol">✦</div>
+  </div>
+  <div class="agent-card-bottom">
+   <button class="open-chat-btn" onclick="openChat()">Open Chat →</button>
+  </div>
+ </div>
+
+ <h3 class="section-heading">आपकी कृषि सेवाएँ</h3>
+ <div class="dashboard-grid">
+
+  <button class="feature-card" onclick="openFeature('AI Crop Doctor','🩺')">
+   <span class="feature-icon">🩺</span><strong>AI Crop Doctor</strong><small>फसल की समस्या पहचानें</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Weather AI','🌦️')">
+   <span class="feature-icon">🌦️</span><strong>Weather AI</strong><small>मौसम की जानकारी</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Soil Intelligence','🌱')">
+   <span class="feature-icon">🌱</span><strong>Soil Intelligence</strong><small>मिट्टी की सेहत समझें</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Fertilizer Intelligence','🧪')">
+   <span class="feature-icon">🧪</span><strong>Fertilizer AI</strong><small>पोषक तत्वों की सलाह</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Mandi & Market AI','🏪')">
+   <span class="feature-icon">🏪</span><strong>Mandi & Market</strong><small>मंडी और बाजार की जानकारी</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Machinery AI','🚜')">
+   <span class="feature-icon">🚜</span><strong>Machinery AI</strong><small>कृषि मशीनरी सेवाएँ</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Crop Planner','📅')">
+   <span class="feature-icon">📅</span><strong>Crop Planner</strong><small>फसल योजना और कैलेंडर</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Government Schemes','📋')">
+   <span class="feature-icon">📋</span><strong>Government Schemes</strong><small>सरकारी योजनाएँ</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Animal & Dairy','🐄')">
+   <span class="feature-icon">🐄</span><strong>Animal & Dairy</strong><small>पशुपालन और डेयरी</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Farm Business Manager','📊')">
+   <span class="feature-icon">📊</span><strong>Farm Manager</strong><small>खेती का हिसाब-किताब</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Expert Connect','👨‍🔬')">
+   <span class="feature-icon">👨‍🔬</span><strong>Expert Connect</strong><small>कृषि विशेषज्ञों से जुड़ें</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Farmer Community','👥')">
+   <span class="feature-icon">👥</span><strong>Farmer Community</strong><small>किसानों का समुदाय</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Water Connect','💧')">
+   <span class="feature-icon">💧</span><strong>Water Connect</strong><small>पानी और सिंचाई की जानकारी</small>
+  </button>
+  <button class="feature-card" onclick="openFeature('Organic Farming','🌿')">
+   <span class="feature-icon">🌿</span><strong>Organic Farming</strong><small>जैविक खेती की जानकारी</small>
+  </button>
+ </div>
+
+ <div class="dashboard-info">
+  🌾 <strong>KRISHIMITRA का उद्देश्य</strong><br>
+  किसानों को खेती, मौसम, मिट्टी, बाजार और आधुनिक कृषि तकनीक की उपयोगी जानकारी एक ही जगह उपलब्ध कराना।
+ </div>
+ <button class="back-btn" style="margin-top:20px" onclick="goHome()">← Home</button>
+</section>
+
+<!-- FEATURE PLACEHOLDER -->
+<section id="featurePage" class="screen">
+ <button class="back-btn" onclick="openScreen('dashboard')">← Dashboard पर वापस जाएँ</button>
+ <div class="feature-page">
+  <div class="feature-page-icon" id="featureIcon">🌱</div>
+  <h2 id="featureTitle">Feature</h2>
+  <p>यह KRISHIMITRA का एक महत्वपूर्ण कृषि फीचर है। इसे अगले विकास चरण में उपयोगी और काम करने वाली सुविधा के रूप में तैयार किया जाएगा।</p>
+  <div class="coming-soon">
+   <strong>🚀 विकास जारी है</strong><br>
+   इस सुविधा का वास्तविक सिस्टम अभी तैयार नहीं है। जल्द ही इसमें काम करने वाली सुविधाएँ जोड़ी जाएँगी।
+  </div>
+ </div>
+</section>
+
+<!-- NEW AGENT CHAT SCREEN -->
+<section id="chat" class="screen">
+ <div class="chat-header">
+  <div>
+   <button class="chat-back" onclick="backToDashboard()">← Dashboard</button>
+   <div class="chat-heading">✦ Agent</div>
+  </div>
+  <button class="live-btn" onclick="openLive()">● LIVE</button>
+ </div>
+
+ <div class="chat-shell">
+  <div class="chat-messages" id="chatMessages">
+   <div class="chat-message agent-message">
+    नमस्ते! मैं आपका KRISHIMITRA Agent हूँ। खेती से जुड़ा सवाल पूछें या अपनी फसल की फोटो भेजें।
+   </div>
   </div>
 
-  <!-- WELCOME SCREEN -->
-  <section id="home" class="screen active">
-    <div class="hero">
-      <div class="hero-icon">🌱</div>
-      <h1>खेती बनेगी स्मार्ट</h1>
-      <p>आधुनिक तकनीक और AI के साथ<br>किसानों की नई शुरुआत</p>
-    </div>
+  <div style="padding:0 12px">
+   <img id="chatPhotoPreview" class="photo-preview" alt="आपकी चुनी हुई फसल की फोटो">
+  </div>
 
-    <h2 class="welcome-title">Welcome to कृषि मित्र</h2>
-    <p class="description">
-      आगे बढ़ने के लिए अपना अकाउंट चुनें।
-      KRISHIMITRA आपके साथ हर कदम पर।
-    </p>
+  <div class="chat-compose">
+   <label class="tool-btn" for="chatPhotoInput" title="फोटो जोड़ें">＋</label>
+   <input id="chatPhotoInput" type="file" accept="image/*" capture="environment" hidden onchange="previewChatPhoto(event)">
+   <input type="text" id="chatInput" placeholder="अपना सवाल लिखें..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+   <button class="tool-btn" onclick="voiceMessage()" title="Voice">🎙</button>
+   <button class="tool-btn send-btn" onclick="sendChatMessage()" title="Send">➤</button>
+  </div>
+ </div>
+ <p class="chat-note">चैट का वास्तविक AI जवाब और Voice सेवा अभी कनेक्ट नहीं है। यह प्रारंभिक इंटरफेस है।</p>
+</section>
 
-    <button class="role-btn" onclick="openScreen('farmer')">
-      <div class="role-icon">👨‍🌾</div>
-      <div class="role-text">
-        <strong>Continue as Farmer</strong>
-        <small>किसान के रूप में आगे बढ़ें</small>
-      </div>
-      <span class="arrow">→</span>
-    </button>
+<!-- NEW LIVE SCREEN -->
+<section id="live" class="screen">
+ <button class="back-btn" onclick="stopLiveCamera();openScreen('chat')">← Back to Chat</button>
+ <div class="chat-header">
+  <div class="chat-heading">KRISHIMITRA LIVE</div>
+  <span style="color:#c52e2e;font-size:13px;font-weight:bold">● LIVE</span>
+ </div>
 
-    <button class="role-btn" onclick="openScreen('business')">
-      <div class="role-icon">🏪</div>
-      <div class="role-text">
-        <strong>Continue as Business</strong>
-        <small>कृषि व्यवसाय के रूप में आगे बढ़ें</small>
-      </div>
-      <span class="arrow">→</span>
-    </button>
-
-    <div class="footer">
-      KRISHIMITRA © 2026 · Made for Farmers 🌿
-    </div>
-  </section>
-
-  <!-- FARMER REGISTRATION -->
-  <section id="farmer" class="screen">
-    <button class="back-btn" onclick="goHome()">← Back to Home</button>
-
-    <div class="form-card">
-      <div class="form-icon">👨‍🌾</div>
-      <h2>Farmer Registration</h2>
-      <p class="form-subtitle">
-        किसान मित्र में आपका स्वागत है।
-        अपनी जानकारी भरकर आगे बढ़ें।
-      </p>
-
-      <form id="farmerForm" onsubmit="register(event,'farmer')">
-        <div class="field">
-          <label>किसान का पूरा नाम</label>
-          <input id="farmerName" type="text"
-          placeholder="अपना नाम लिखें" required>
-        </div>
-
-        <div class="field">
-          <label>मोबाइल नंबर</label>
-          <input type="tel" inputmode="numeric"
-          pattern="[0-9]{10}" maxlength="10"
-          placeholder="10 अंकों का मोबाइल नंबर" required>
-        </div>
-
-        <div class="field">
-          <label>गाँव / शहर</label>
-          <input type="text" placeholder="गाँव या शहर का नाम" required>
-        </div>
-
-        <div class="field">
-          <label>जिला</label>
-          <input type="text" placeholder="अपने जिले का नाम" required>
-        </div>
-
-        <div class="field">
-          <label>राज्य</label>
-          <select required>
-            <option value="">राज्य चुनें</option>
-            <option>उत्तर प्रदेश</option>
-            <option>बिहार</option>
-            <option>मध्य प्रदेश</option>
-            <option>राजस्थान</option>
-            <option>हरियाणा</option>
-            <option>पंजाब</option>
-            <option>महाराष्ट्र</option>
-            <option>अन्य</option>
-          </select>
-        </div>
-
-        <button class="submit-btn" type="submit">
-          Continue →
-        </button>
-      </form>
-
-      <p class="note">
-        यह अभी डेमो रजिस्ट्रेशन है। वास्तविक अकाउंट सेव करने की सुविधा बाद में जुड़ेगी।
-      </p>
-    </div>
-  </section>
-
-  <!-- BUSINESS REGISTRATION -->
-  <section id="business" class="screen">
-    <button class="back-btn" onclick="goHome()">← Back to Home</button>
-
-    <div class="form-card">
-      <div class="form-icon">🏪</div>
-      <h2>Business Registration</h2>
-      <p class="form-subtitle">
-        अपने कृषि व्यवसाय को KRISHIMITRA से जोड़ें।
-      </p>
-
-      <form onsubmit="register(event,'business')">
-        <div class="field">
-          <label>व्यवसाय का नाम</label>
-          <input type="text" placeholder="दुकान या कंपनी का नाम" required>
-        </div>
-
-        <div class="field">
-          <label>मालिक का नाम</label>
-          <input type="text" placeholder="मालिक का पूरा नाम" required>
-        </div>
-
-        <div class="field">
-          <label>मोबाइल नंबर</label>
-          <input type="tel" inputmode="numeric"
-          pattern="[0-9]{10}" maxlength="10"
-          placeholder="10 अंकों का मोबाइल नंबर" required>
-        </div>
-
-        <div class="field">
-          <label>व्यवसाय का प्रकार</label>
-          <select required>
-            <option value="">व्यवसाय चुनें</option>
-            <option>बीज की दुकान</option>
-            <option>खाद एवं कृषि उत्पाद</option>
-            <option>कृषि मशीनरी</option>
-            <option>मशीन किराया सेवा</option>
-            <option>कृषि सेवा प्रदाता</option>
-            <option>अन्य</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>गाँव / शहर और जिला</label>
-          <input type="text" placeholder="अपने व्यवसाय का स्थान" required>
-        </div>
-
-        <button class="submit-btn" type="submit">
-          Continue →
-        </button>
-
-        <div id="businessSuccess" class="success"></div>
-      </form>
-
-      <p class="note">
-        यह अभी डेमो रजिस्ट्रेशन है। वास्तविक अकाउंट सेव करने की सुविधा बाद में जुड़ेगी।
-      </p>
-    </div>
-  </section>
-
-  <!-- FARMER DASHBOARD -->
-  <section id="dashboard" class="screen">
-    <div class="dashboard-top">
-      <small>KRISHIMITRA FARMER DASHBOARD</small>
-      <h2>नमस्ते, <span id="dashboardName">किसान</span> 👋</h2>
-      <p>आपका स्मार्ट कृषि साथी अब आपके साथ है।<br>आज खेती के लिए क्या जानना चाहते हैं?</p>
-    </div>
-
-    <h3 class="section-heading">आपकी कृषि सेवाएँ</h3>
-
-    <div class="dashboard-grid">
-      <button class="feature-card" onclick="openFeature('AI Crop Doctor','🩺')">
-        <span class="feature-icon">🩺</span>
-        <strong>AI Crop Doctor</strong>
-        <small>फसल की समस्या पहचानें</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Weather AI','🌦️')">
-        <span class="feature-icon">🌦️</span>
-        <strong>Weather AI</strong>
-        <small>मौसम की जानकारी</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Soil Intelligence','🌱')">
-        <span class="feature-icon">🌱</span>
-        <strong>Soil Intelligence</strong>
-        <small>मिट्टी की सेहत समझें</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Fertilizer Intelligence','🧪')">
-        <span class="feature-icon">🧪</span>
-        <strong>Fertilizer AI</strong>
-        <small>पोषक तत्वों की सलाह</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Mandi & Market AI','🏪')">
-        <span class="feature-icon">🏪</span>
-        <strong>Mandi & Market</strong>
-        <small>मंडी और बाजार की जानकारी</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Machinery AI','🚜')">
-        <span class="feature-icon">🚜</span>
-        <strong>Machinery AI</strong>
-        <small>कृषि मशीनरी सेवाएँ</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Crop Planner','📅')">
-        <span class="feature-icon">📅</span>
-        <strong>Crop Planner</strong>
-        <small>फसल योजना और कैलेंडर</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Government Schemes','📋')">
-        <span class="feature-icon">📋</span>
-        <strong>Government Schemes</strong>
-        <small>सरकारी योजनाएँ</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Animal & Dairy','🐄')">
-        <span class="feature-icon">🐄</span>
-        <strong>Animal & Dairy</strong>
-        <small>पशुपालन और डेयरी</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Farm Business Manager','📊')">
-        <span class="feature-icon">📊</span>
-        <strong>Farm Manager</strong>
-        <small>खेती का हिसाब-किताब</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Expert Connect','👨‍🔬')">
-        <span class="feature-icon">👨‍🔬</span>
-        <strong>Expert Connect</strong>
-        <small>कृषि विशेषज्ञों से जुड़ें</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Farmer Community','👥')">
-        <span class="feature-icon">👥</span>
-        <strong>Farmer Community</strong>
-        <small>किसानों का समुदाय</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Water Connect','💧')">
-        <span class="feature-icon">💧</span>
-        <strong>Water Connect</strong>
-        <small>पानी और सिंचाई की जानकारी</small>
-      </button>
-
-      <button class="feature-card" onclick="openFeature('Organic Farming','🌿')">
-        <span class="feature-icon">🌿</span>
-        <strong>Organic Farming</strong>
-        <small>जैविक खेती की जानकारी</small>
-      </button>
-    </div>
-
-    <div class="dashboard-info">
-      🌾 <strong>KRISHIMITRA का उद्देश्य</strong><br>
-      किसानों को खेती, मौसम, मिट्टी, बाजार और आधुनिक कृषि तकनीक की उपयोगी जानकारी एक ही जगह उपलब्ध कराना।
-    </div>
-
-    <button class="back-btn" style="margin-top:20px" onclick="goHome()">
-      ← Home
-    </button>
-  </section>
-
-  <!-- FEATURE PLACEHOLDER SCREEN -->
-  <section id="featurePage" class="screen">
-    <button class="back-btn" onclick="openScreen('dashboard')">
-      ← Dashboard पर वापस जाएँ
-    </button>
-
-    <div class="feature-page">
-      <div class="feature-page-icon" id="featureIcon">🌱</div>
-      <h2 id="featureTitle">Feature</h2>
-      <p>
-        यह KRISHIMITRA का एक महत्वपूर्ण कृषि फीचर है।
-        इसे अगले विकास चरण में उपयोगी और काम करने वाली सुविधा के रूप में तैयार किया जाएगा।
-      </p>
-
-      <div class="coming-soon">
-        <strong>🚀 विकास जारी है</strong><br>
-        इस सुविधा का वास्तविक सिस्टम अभी तैयार नहीं है। जल्द ही इसमें काम करने वाली सुविधाएँ जोड़ी जाएँगी।
-      </div>
-    </div>
-  </section>
+ <div class="live-box">
+  <video id="liveVideo" class="live-video" autoplay playsinline muted></video>
+  <p id="cameraStatus" class="camera-status">अपना खेत कैमरे पर दिखाने के लिए Start Camera दबाएँ।</p>
+  <button class="camera-btn" onclick="startLiveCamera()">Start Camera</button>
+  <button class="camera-btn camera-stop" onclick="stopLiveCamera()">Stop Camera</button>
+ </div>
+ <p class="live-disclaimer">कैमरा प्रीव्यू आपके डिवाइस पर दिखेगा। वास्तविक AI वीडियो विश्लेषण अभी कनेक्ट नहीं है। कैमरा चलाने के लिए ब्राउज़र की अनुमति आवश्यक है।</p>
+</section>
 
 </div>
 
 <script>
+let liveCameraStream = null;
+let selectedChatPhoto = null;
+let photoPreviewURL = null;
+
 function openScreen(screenId) {
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
-
-  const target = document.getElementById(screenId);
-
-  if (target) {
-    target.classList.add('active');
-  }
-
-  window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.screen').forEach(screen => {
+  screen.classList.remove('active');
+ });
+ const target = document.getElementById(screenId);
+ if (target) target.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goHome() {
-  openScreen('home');
+ stopLiveCamera();
+ openScreen('home');
+}
+
+function backToDashboard() {
+ stopLiveCamera();
+ openScreen('dashboard');
 }
 
 function register(event, role) {
-  event.preventDefault();
+ event.preventDefault();
 
-  if (role === 'farmer') {
-    const form = document.getElementById('farmerForm');
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return false;
-    }
-
-    const name = document.getElementById('farmerName').value.trim();
-
-    document.getElementById('dashboardName').textContent =
-      name || 'किसान';
-
-    openScreen('dashboard');
-    return false;
+ if (role === 'farmer') {
+  const form = document.getElementById('farmerForm');
+  if (!form.checkValidity()) {
+   form.reportValidity();
+   return false;
   }
 
-  if (role === 'business') {
-    const successBox = document.getElementById('businessSuccess');
-
-    successBox.style.display = 'block';
-    successBox.textContent =
-      'बहुत अच्छा! आपका Business Registration फॉर्म भर गया है। यह अभी डेमो है। वास्तविक अकाउंट और डेटा सेव करने की सुविधा अगले चरण में जोड़ी जाएगी।';
-
-    successBox.scrollIntoView({
-      behavior:'smooth',
-      block:'nearest'
-    });
-  }
-
+  const name = document.getElementById('farmerName').value.trim();
+  document.getElementById('dashboardName').textContent = name || 'किसान';
+  openScreen('dashboard');
   return false;
+ }
+
+ if (role === 'business') {
+  const successBox = document.getElementById('businessSuccess');
+  successBox.style.display = 'block';
+  successBox.textContent =
+   'बहुत अच्छा! आपका Business Registration फॉर्म भर गया है। यह अभी डेमो है। वास्तविक अकाउंट और डेटा सेव करने की सुविधा अगले चरण में जोड़ी जाएगी।';
+
+  successBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ return false;
 }
 
 function openFeature(title, icon) {
-  document.getElementById('featureTitle').textContent = title;
-  document.getElementById('featureIcon').textContent = icon;
-  openScreen('featurePage');
+ document.getElementById('featureTitle').textContent = title;
+ document.getElementById('featureIcon').textContent = icon;
+ openScreen('featurePage');
+}
+
+/* CHAT */
+function openChat() {
+ openScreen('chat');
+}
+
+function addChatMessage(message, type) {
+ const area = document.getElementById('chatMessages');
+ const bubble = document.createElement('div');
+ bubble.className = 'chat-message ' + type;
+ bubble.textContent = message;
+ area.appendChild(bubble);
+ area.scrollTop = area.scrollHeight;
+}
+
+function sendChatMessage() {
+ const input = document.getElementById('chatInput');
+ const message = input.value.trim();
+
+ if (!message && !selectedChatPhoto) return;
+
+ if (message) addChatMessage(message, 'user-message');
+
+ if (selectedChatPhoto) {
+  addChatMessage('📷 फसल की फोटो जोड़ी गई।', 'user-message');
+ }
+
+ input.value = '';
+ selectedChatPhoto = null;
+
+ const preview = document.getElementById('chatPhotoPreview');
+ preview.style.display = 'none';
+ preview.removeAttribute('src');
+
+ addChatMessage(
+  'आपका संदेश मिल गया है। वास्तविक AI सेवा जुड़ने के बाद मैं आपकी फसल और सवाल का विश्लेषण करके सहायता कर सकूँगा। अभी यह डेमो जवाब है।',
+  'agent-message'
+ );
+}
+
+function previewChatPhoto(event) {
+ const file = event.target.files && event.target.files[0];
+ if (!file) return;
+
+ if (photoPreviewURL) URL.revokeObjectURL(photoPreviewURL);
+ selectedChatPhoto = file;
+ photoPreviewURL = URL.createObjectURL(file);
+
+ const preview = document.getElementById('chatPhotoPreview');
+ preview.src = photoPreviewURL;
+ preview.style.display = 'block';
+}
+
+function voiceMessage() {
+ addChatMessage(
+  'Voice बातचीत का बटन तैयार है। वास्तविक Voice सेवा अगले चरण में जोड़ी जाएगी।',
+  'agent-message'
+ );
+}
+
+/* LIVE CAMERA */
+async function startLiveCamera() {
+ const video = document.getElementById('liveVideo');
+ const status = document.getElementById('cameraStatus');
+
+ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  status.textContent = 'इस ब्राउज़र में कैमरा सुविधा उपलब्ध नहीं है। GitHub Pages की HTTPS साइट को आधुनिक ब्राउज़र में खोलें।';
+  return;
+ }
+
+ try {
+  stopLiveCamera();
+
+  liveCameraStream = await navigator.mediaDevices.getUserMedia({
+   video: {facingMode: {ideal:'environment'}},
+   audio: false
+  });
+
+  video.srcObject = liveCameraStream;
+  status.textContent = 'कैमरा चालू है। आपका खेत अब स्क्रीन पर दिखाई देना चाहिए।';
+ } catch (error) {
+  status.textContent = 'कैमरा शुरू नहीं हो पाया। ब्राउज़र की Camera Permission जाँचें और दोबारा प्रयास करें।';
+ }
+}
+
+function stopLiveCamera() {
+ if (liveCameraStream) {
+  liveCameraStream.getTracks().forEach(track => track.stop());
+  liveCameraStream = null;
+ }
+
+ const video = document.getElementById('liveVideo');
+ if (video) video.srcObject = null;
+
+ const status = document.getElementById('cameraStatus');
+ if (status) status.textContent = 'कैमरा बंद है। दोबारा शुरू करने के लिए Start Camera दबाएँ।';
+}
+
+function openLive() {
+ openScreen('live');
 }
 </script>
 
