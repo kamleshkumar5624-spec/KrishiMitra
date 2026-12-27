@@ -1,0 +1,7 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "krishimitra-api",
+  "main": "./backend/worker.js",
+  "compatibility_date": "2026-12-27"
+}
