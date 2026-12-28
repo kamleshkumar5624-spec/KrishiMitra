@@ -69,13 +69,60 @@ async function runAI(env, messages, image) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const pathname = url.pathname;
 
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: corsHeaders });
     }
 
+    // Rate limit only AI POST endpoints.
+    // Health checks and normal GET requests remain available.
+    const protectedPaths = [
+      "/api/farm-advisor/chat",
+      "/api/crop-doctor/diagnose"
+    ];
+
     if (
-      url.pathname === "/api/health" &&
+      request.method === "POST" &&
+      protectedPaths.includes(pathname)
+    ) {
+      if (!env.API_LIMITER) {
+        return json({
+          success: false,
+          error: "Security limiter is not connected."
+        }, 503);
+      }
+
+      const clientIP = request.headers.get("CF-Connecting-IP");
+
+      if (!clientIP) {
+        return json({
+          success: false,
+          error: "Request could not be verified."
+        }, 503);
+      }
+
+      try {
+        const { success } = await env.API_LIMITER.limit({
+          key: `${pathname}:${clientIP}`
+        });
+
+        if (!success) {
+          return json({
+            success: false,
+            error: "आपकी request सीमा पूरी हो गई है। कृपया 60 सेकंड बाद दोबारा प्रयास करें।"
+          }, 429);
+        }
+      } catch (error) {
+        return json({
+          success: false,
+          error: "Security check is temporarily unavailable."
+        }, 503);
+      }
+    }
+
+    if (
+      pathname === "/api/health" &&
       request.method === "GET"
     ) {
       return json({
@@ -83,12 +130,13 @@ export default {
         service: "KRISHIMITRA Backend",
         status: "running",
         aiConnected: Boolean(env.AI),
+        rateLimiterConnected: Boolean(env.API_LIMITER),
         model: MODEL
       });
     }
 
     if (
-      url.pathname === "/api/farm-advisor/chat" &&
+      pathname === "/api/farm-advisor/chat" &&
       request.method === "POST"
     ) {
       try {
@@ -122,7 +170,7 @@ export default {
     }
 
     if (
-      url.pathname === "/api/crop-doctor/diagnose" &&
+      pathname === "/api/crop-doctor/diagnose" &&
       request.method === "POST"
     ) {
       try {
